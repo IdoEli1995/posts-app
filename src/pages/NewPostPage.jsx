@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { usePosts } from '../context/PostsContextDefinition';
+import { createPost } from '../api/posts';
 
 function NewPostPage() {
   const [title, setTitle] = useState('');
@@ -8,7 +8,6 @@ function NewPostPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
-  const { addPost } = usePosts();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -23,7 +22,7 @@ function NewPostPage() {
     setError(null);
 
     try {
-      await addPost({ title, body, userId: 1 });
+      await createPost({ title, body, userId: 1 });
       setSuccess(true);
       setTimeout(() => navigate('/'), 1000);
     } catch (err) {

@@ -1,13 +1,22 @@
-import { useState, useMemo } from 'react';
-import { usePosts } from '../context/PostsContextDefinition';
+import { useState, useEffect, useMemo } from 'react';
+import { fetchPosts } from '../api/posts';
 import PostCard from '../components/PostCard';
 import SearchBar from '../components/SearchBar';
 import Loading from '../components/Loading';
 import ErrorMessage from '../components/ErrorMessage';
 
 function HomePage() {
-  const { posts, loading, error } = usePosts();
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    fetchPosts()
+      .then(setPosts)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) =>
